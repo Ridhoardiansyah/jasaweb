@@ -1,0 +1,2780 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warkop Modern - Dashboard Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Pacifico&family=Righteous&family=Russo+One&family=Anton&family=Permanent+Marker&family=Lobster&family=Dancing+Script:wght@700&family=Oswald:wght@700&family=Abril+Fatface&family=Bangers&display=swap');
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .brand-name {
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 3px;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+      font-size: 2rem;
+    }
+    
+    .brand-name.font-bebas { font-family: 'Bebas Neue', cursive; }
+    .brand-name.font-pacifico { font-family: 'Pacifico', cursive; letter-spacing: 0px; }
+    .brand-name.font-righteous { font-family: 'Righteous', cursive; }
+    .brand-name.font-russo { font-family: 'Russo One', sans-serif; }
+    .brand-name.font-anton { font-family: 'Anton', sans-serif; }
+    .brand-name.font-marker { font-family: 'Permanent Marker', cursive; }
+    .brand-name.font-lobster { font-family: 'Lobster', cursive; letter-spacing: 0px; }
+    .brand-name.font-dancing { font-family: 'Dancing Script', cursive; letter-spacing: 0px; }
+    .brand-name.font-oswald { font-family: 'Oswald', sans-serif; }
+    .brand-name.font-abril { font-family: 'Abril Fatface', cursive; }
+    .brand-name.font-bangers { font-family: 'Bangers', cursive; }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    }
+    
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-primary {
+      background: var(--button-color);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .floating-whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .slider-container {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+    
+    .slider-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    
+    .slider-image.active {
+      opacity: 1;
+    }
+    
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    
+    .slider-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .slider-dot.active {
+      background: white;
+      width: 30px;
+      border-radius: 6px;
+    }
+    
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--primary-color);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+    
+    .slider-arrow:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .slider-arrow.left {
+      left: 20px;
+    }
+    
+    .slider-arrow.right {
+      right: 20px;
+    }
+    
+    .logo-animated {
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+    
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .logo-img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+    
+    .admin-sidebar {
+      transition: transform 0.3s ease;
+    }
+    
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    
+    :root {
+      --primary-color: #6B4423;
+      --secondary-color: #3E2723;
+      --button-color: #8B5E3C;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full bg-gray-50">
+  <div id="app" class="h-full w-full overflow-auto"></div><!-- Toast Container -->
+  <div id="toast-container"></div><!-- Floating WhatsApp Button --> <a id="floating-whatsapp" class="floating-whatsapp hidden" target="_blank" rel="noopener noreferrer">
+   <div class="bg-green-500 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg"><i class="fab fa-whatsapp text-3xl"></i>
+   </div></a>
+  <script>
+    // LocalStorage keys
+    const STORAGE_KEY = 'warkop_data';
+    
+    let allRecords = [];
+    let currentView = 'public';
+    let isLoggedIn = false;
+    let currentUser = null;
+    let editingItem = null;
+    let editingAdmin = null;
+    let currentSlide = 0;
+    let sliderInterval = null;
+    let cart = [];
+    let showCart = false;
+
+    // Load data from localStorage
+    async function loadData() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        allRecords = JSON.parse(stored);
+        
+        // Check if admin exists, if not create default admin
+        const adminExists = allRecords.find(r => r.type === 'admin' && r.username === 'Admin123');
+        if (!adminExists) {
+          const hashedPassword = await hashPassword('Admin123');
+          allRecords.push({
+            id: generateId(),
+            type: 'admin',
+            name: 'Administrator',
+            username: 'Admin123',
+            password: hashedPassword,
+            role: 'superadmin',
+            createdAt: new Date().toISOString()
+          });
+          saveData();
+        }
+      } else {
+        // Initialize with default admin with hashed password
+        const hashedPassword = await hashPassword('Admin123');
+        allRecords = [{
+          id: generateId(),
+          type: 'admin',
+          name: 'Administrator',
+          username: 'Admin123',
+          password: hashedPassword,
+          role: 'superadmin',
+          createdAt: new Date().toISOString()
+        }];
+        saveData();
+      }
+    }
+
+    // Save data to localStorage
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allRecords));
+    }
+
+    // Generate unique ID
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    // Theme presets
+    const themePresets = {
+      coffee: { primary: '#6B4423', secondary: '#3E2723', button: '#8B5E3C' },
+      elegant: { primary: '#1a1a1a', secondary: '#2d2d2d', button: '#404040' },
+      green: { primary: '#2d5016', secondary: '#1b3409', button: '#3d6b1f' },
+      warm: { primary: '#d35400', secondary: '#e67e22', button: '#f39c12' }
+    };
+
+    // Get settings
+    function getSettings() {
+      const settingsRecord = allRecords.find(r => r.type === 'settings');
+      return settingsRecord || {
+        name: 'Warkop Kita',
+        slogan: 'Kopi Nikmat, Harga Bersahabat',
+        address: 'Jl. Kopi No. 123, Jakarta',
+        phone: '6281234567890',
+        hours: 'Senin - Minggu: 08.00 - 22.00',
+        mapLink: 'https://maps.google.com',
+        instagram: '',
+        tiktok: '',
+        youtube: '',
+        facebook: '',
+        socialActive: 'instagram,facebook',
+        themePreset: 'coffee',
+        primaryColor: '#6B4423',
+        secondaryColor: '#3E2723',
+        buttonColor: '#8B5E3C',
+        logoUrl: 'https://iili.io/fSflotp.md.png',
+        loginBgUrl: 'https://unesco.or.id/wp-content/uploads/2025/09/Gunung-Bromo_-Ikon-Wisata-Jawa-Timur.webp',
+        brandFont: 'bebas',
+        footerText: '© 2026 [NAMA_WARKOP]. All rights reserved.',
+        footerAddress: '[ALAMAT_LENGKAP]'
+      };
+    }
+
+    // Extract embed URL from Google Maps link
+    function extractEmbedUrl(mapLink) {
+      if (!mapLink || mapLink === 'https://maps.google.com') return '';
+      
+      try {
+        // Clean the URL
+        let cleanUrl = mapLink.trim();
+        
+        // Format 1: https://maps.app.goo.gl/xxxxx (shortened link - BEST FORMAT)
+        if (cleanUrl.includes('maps.app.goo.gl') || cleanUrl.includes('goo.gl/maps')) {
+          // Use Google Maps Embed API with the shortened URL
+          return `https://maps.google.com/maps?q=${encodeURIComponent(cleanUrl)}&output=embed`;
+        }
+        
+        // Format 2: Extract coordinates from URL with @ symbol
+        const coordMatch = cleanUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+        if (coordMatch) {
+          const lat = coordMatch[1];
+          const lng = coordMatch[2];
+          return `https://maps.google.com/maps?q=${lat},${lng}&output=embed&z=15`;
+        }
+        
+        // Format 3: Extract place_id if available
+        const placeMatch = cleanUrl.match(/place_id=([^&]+)/);
+        if (placeMatch) {
+          return `https://maps.google.com/maps?place_id=${placeMatch[1]}&output=embed`;
+        }
+        
+        // Format 4: Extract query/search term
+        const queryMatch = cleanUrl.match(/[?&]q=([^&]+)/);
+        if (queryMatch) {
+          return `https://maps.google.com/maps?q=${queryMatch[1]}&output=embed`;
+        }
+        
+        // Format 5: /place/ URL
+        if (cleanUrl.includes('/place/')) {
+          const placeName = cleanUrl.match(/\/place\/([^\/]+)/);
+          if (placeName) {
+            return `https://maps.google.com/maps?q=${encodeURIComponent(placeName[1].replace(/\+/g, ' '))}&output=embed`;
+          }
+        }
+        
+        // Fallback: Use the entire URL as query
+        return `https://maps.google.com/maps?q=${encodeURIComponent(cleanUrl)}&output=embed`;
+        
+      } catch (error) {
+        console.error('Error parsing map URL:', error);
+        return `https://maps.google.com/maps?q=${encodeURIComponent(mapLink)}&output=embed`;
+      }
+    }
+
+    // Apply theme
+    function applyTheme() {
+      const settings = getSettings();
+      const root = document.documentElement;
+      root.style.setProperty('--primary-color', settings.primaryColor);
+      root.style.setProperty('--secondary-color', settings.secondaryColor);
+      root.style.setProperty('--button-color', settings.buttonColor);
+    }
+
+    // Get menu items
+    function getMenuItems() {
+      return allRecords.filter(r => r.type === 'menu' && r.active);
+    }
+
+    // Get admins
+    function getAdmins() {
+      return allRecords.filter(r => r.type === 'admin');
+    }
+
+    // Get slider images
+    function getSliderImages() {
+      return allRecords.filter(r => r.type === 'slider').sort((a, b) => a.order - b.order);
+    }
+
+    // Cart functions
+    function addToCart(item) {
+      const existingItem = cart.find(c => c.id === item.id);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      updateCartUI();
+      showToast(`${item.name} ditambahkan ke keranjang`, 'success');
+    }
+
+    function removeFromCart(itemId) {
+      cart = cart.filter(c => c.id !== itemId);
+      updateCartUI();
+      showToast('Item dihapus dari keranjang', 'success');
+    }
+
+    function updateCartQuantity(itemId, change) {
+      const item = cart.find(c => c.id === itemId);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeFromCart(itemId);
+        } else {
+          updateCartUI();
+        }
+      }
+    }
+
+    function getCartTotal() {
+      return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    }
+
+    function updateCartUI() {
+      const cartBtn = document.getElementById('cart-button');
+      const cartCount = document.getElementById('cart-count');
+      
+      if (cartBtn && cartCount) {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        
+        if (totalItems > 0) {
+          cartCount.classList.remove('hidden');
+        } else {
+          cartCount.classList.add('hidden');
+        }
+      }
+
+      if (showCart) {
+        const cartModal = document.getElementById('cart-modal-content');
+        if (cartModal) {
+          cartModal.innerHTML = renderCartContent();
+        }
+      }
+    }
+
+    function renderCartContent() {
+      if (cart.length === 0) {
+        return `
+          <div class="text-center py-12">
+            <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500 text-lg">Keranjang belanja kosong</p>
+            <button onclick="closeCart()" class="btn-primary mt-4 px-6 py-2 rounded-lg text-white">
+              Mulai Belanja
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          ${cart.map(item => `
+            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+              <div class="flex-1">
+                <h4 class="font-semibold">${item.name}</h4>
+                <p class="text-sm" style="color: var(--primary-color);">Rp${item.price.toLocaleString('id-ID')}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="updateCartQuantity('${item.id}', -1)" class="w-8 h-8 flex items-center justify-center bg-white rounded border hover:bg-gray-100">
+                  <i class="fas fa-minus text-xs"></i>
+                </button>
+                <span class="font-semibold w-8 text-center">${item.quantity}</span>
+                <button onclick="updateCartQuantity('${item.id}', 1)" class="w-8 h-8 flex items-center justify-center bg-white rounded border hover:bg-gray-100">
+                  <i class="fas fa-plus text-xs"></i>
+                </button>
+              </div>
+              <button onclick="removeFromCart('${item.id}')" class="text-red-600 hover:text-red-800">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        
+        <div class="mt-6 pt-6 border-t">
+          <div class="flex justify-between items-center mb-6">
+            <span class="text-lg font-semibold">Total:</span>
+            <span class="text-2xl font-bold" style="color: var(--primary-color);">Rp${getCartTotal().toLocaleString('id-ID')}</span>
+          </div>
+          <button onclick="showCheckout()" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+            <i class="fas fa-credit-card mr-2"></i>Checkout
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleCart() {
+      showCart = !showCart;
+      if (showCart) {
+        openCartModal();
+      } else {
+        closeCart();
+      }
+    }
+
+    function openCartModal() {
+      const modal = document.createElement('div');
+      modal.id = 'cart-modal';
+      modal.className = 'fixed inset-0 modal-backdrop flex items-center justify-center z-50';
+      modal.innerHTML = `
+        <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-[90vh] overflow-hidden flex flex-col">
+          <div class="flex justify-between items-center p-6 border-b">
+            <h3 class="text-2xl font-bold">Keranjang Belanja</h3>
+            <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+              <i class="fas fa-times text-2xl"></i>
+            </button>
+          </div>
+          <div class="p-6 overflow-y-auto flex-1" id="cart-modal-content">
+            ${renderCartContent()}
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function closeCart() {
+      showCart = false;
+      const modal = document.getElementById('cart-modal');
+      if (modal) {
+        modal.remove();
+      }
+    }
+
+    function showCheckout() {
+      const settings = getSettings();
+      
+      const modal = document.createElement('div');
+      modal.id = 'checkout-modal';
+      modal.className = 'fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4';
+      modal.innerHTML = `
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-[95vh] flex flex-col">
+          <div class="flex justify-between items-center p-6 border-b flex-shrink-0">
+            <h3 class="text-2xl font-bold">Checkout</h3>
+            <button onclick="closeCheckout()" class="text-gray-500 hover:text-gray-700">
+              <i class="fas fa-times text-2xl"></i>
+            </button>
+          </div>
+          
+          <div class="p-6 overflow-y-auto flex-1">
+            <!-- Order Summary -->
+            <div class="mb-6">
+              <h4 class="font-semibold mb-3">Ringkasan Pesanan</h4>
+              <div class="bg-gray-50 rounded-lg p-4 space-y-2">
+                ${cart.map(item => `
+                  <div class="flex justify-between text-sm">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>Rp${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                  </div>
+                `).join('')}
+                <div class="border-t pt-2 mt-2 flex justify-between font-bold">
+                  <span>Total</span>
+                  <span style="color: var(--primary-color);">Rp${getCartTotal().toLocaleString('id-ID')}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Info -->
+            <form id="checkout-form" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Nama Lengkap *</label>
+                <input type="text" id="customer-name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2" required>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium mb-2">Nomor WhatsApp *</label>
+                <input type="tel" id="customer-phone" placeholder="08123456789" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2" required>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium mb-2">Alamat Pengiriman *</label>
+                <textarea id="customer-address" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2" rows="3" required></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2">Catatan (opsional)</label>
+                <textarea id="customer-notes" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2" rows="2" placeholder="Contoh: Pedas sedang, tanpa cabe"></textarea>
+              </div>
+
+              <!-- Payment Method -->
+              <div>
+                <label class="block text-sm font-medium mb-3">Metode Pembayaran *</label>
+                <div class="grid grid-cols-2 gap-3" id="payment-methods-container">
+                  ${settings.paymentGopayActive ? `
+                    <label class="payment-method-option border-2 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition">
+                      <input type="radio" name="payment" value="gopay" class="hidden" required>
+                      <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-green-500 rounded-lg flex items-center justify-center">
+                          <i class="fas fa-wallet text-white text-xl"></i>
+                        </div>
+                        <p class="font-semibold text-sm">GoPay</p>
+                        ${settings.paymentGopayNumber ? `<p class="text-xs text-gray-500 mt-1">${settings.paymentGopayNumber}</p>` : ''}
+                      </div>
+                    </label>
+                  ` : ''}
+                  
+                  ${settings.paymentDanaActive ? `
+                    <label class="payment-method-option border-2 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition">
+                      <input type="radio" name="payment" value="dana" class="hidden" required>
+                      <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-blue-500 rounded-lg flex items-center justify-center">
+                          <i class="fas fa-money-bill-wave text-white text-xl"></i>
+                        </div>
+                        <p class="font-semibold text-sm">DANA</p>
+                        ${settings.paymentDanaNumber ? `<p class="text-xs text-gray-500 mt-1">${settings.paymentDanaNumber}</p>` : ''}
+                      </div>
+                    </label>
+                  ` : ''}
+                  
+                  ${settings.paymentBrimoActive ? `
+                    <label class="payment-method-option border-2 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition">
+                      <input type="radio" name="payment" value="brimo" class="hidden" required>
+                      <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-blue-700 rounded-lg flex items-center justify-center">
+                          <i class="fas fa-university text-white text-xl"></i>
+                        </div>
+                        <p class="font-semibold text-sm">${settings.paymentBankName || 'Transfer Bank'}</p>
+                        ${settings.paymentBankAccount ? `<p class="text-xs text-gray-500 mt-1">${settings.paymentBankAccount}</p>` : ''}
+                        ${settings.paymentBankHolder ? `<p class="text-xs text-gray-500">${settings.paymentBankHolder}</p>` : ''}
+                      </div>
+                    </label>
+                  ` : ''}
+                  
+                  ${settings.paymentCodActive ? `
+                    <label class="payment-method-option border-2 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition">
+                      <input type="radio" name="payment" value="cod" class="hidden" required>
+                      <div class="text-center">
+                        <div class="w-12 h-12 mx-auto mb-2 bg-orange-500 rounded-lg flex items-center justify-center">
+                          <i class="fas fa-hand-holding-usd text-white text-xl"></i>
+                        </div>
+                        <p class="font-semibold text-sm">Bayar di Tempat</p>
+                        ${settings.paymentCodNotes ? `<p class="text-xs text-gray-500 mt-1">${settings.paymentCodNotes}</p>` : ''}
+                      </div>
+                    </label>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-4">
+                <div class="flex items-start">
+                  <i class="fas fa-info-circle text-yellow-600 mt-1 mr-3"></i>
+                  <div class="text-sm text-yellow-800">
+                    <p class="font-semibold mb-1">Instruksi Pembayaran:</p>
+                    <p>Setelah klik "Kirim Pesanan", Anda akan diarahkan ke WhatsApp untuk konfirmasi pesanan dan mendapatkan detail pembayaran.</p>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold">
+                <i class="fab fa-whatsapp mr-2"></i>Kirim Pesanan via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+
+      // Payment method selection handler
+      const paymentOptions = modal.querySelectorAll('.payment-method-option');
+      paymentOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          paymentOptions.forEach(o => o.classList.remove('border-blue-500', 'bg-blue-50'));
+          this.classList.add('border-blue-500', 'bg-blue-50');
+          this.querySelector('input[type="radio"]').checked = true;
+        });
+      });
+
+      // Form submit handler
+      modal.querySelector('#checkout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('customer-name').value;
+        const phone = document.getElementById('customer-phone').value;
+        const address = document.getElementById('customer-address').value;
+        const notes = document.getElementById('customer-notes').value;
+        const payment = modal.querySelector('input[name="payment"]:checked')?.value;
+
+        if (!payment) {
+          showToast('Pilih metode pembayaran', 'error');
+          return;
+        }
+
+        const paymentNames = {
+          gopay: 'GoPay',
+          dana: 'DANA',
+          brimo: settings.paymentBankName || 'Transfer Bank',
+          cod: 'Bayar di Tempat (COD)'
+        };
+
+        // Generate WhatsApp message
+        let message = `*PESANAN BARU*\n\n`;
+        message += `Nama: ${name}\n`;
+        message += `No. HP: ${phone}\n`;
+        message += `Alamat: ${address}\n\n`;
+        message += `*Detail Pesanan:*\n`;
+        
+        cart.forEach(item => {
+          message += `• ${item.name} x${item.quantity} = Rp${(item.price * item.quantity).toLocaleString('id-ID')}\n`;
+        });
+        
+        message += `\n*Total: Rp${getCartTotal().toLocaleString('id-ID')}*\n`;
+        message += `*Metode Pembayaran: ${paymentNames[payment]}*\n`;
+        
+        // Add payment details
+        if (payment === 'gopay' && settings.paymentGopayNumber) {
+          message += `Transfer ke: ${settings.paymentGopayNumber}\n`;
+        } else if (payment === 'dana' && settings.paymentDanaNumber) {
+          message += `Transfer ke: ${settings.paymentDanaNumber}\n`;
+        } else if (payment === 'brimo') {
+          if (settings.paymentBankName) message += `Bank: ${settings.paymentBankName}\n`;
+          if (settings.paymentBankAccount) message += `No. Rek: ${settings.paymentBankAccount}\n`;
+          if (settings.paymentBankHolder) message += `A.n: ${settings.paymentBankHolder}\n`;
+        } else if (payment === 'cod' && settings.paymentCodNotes) {
+          message += `Catatan: ${settings.paymentCodNotes}\n`;
+        }
+        
+        if (notes) {
+          message += `\nCatatan Pesanan: ${notes}`;
+        }
+
+        const waUrl = `https://wa.me/${settings.phone}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+        // Clear cart
+        cart = [];
+        updateCartUI();
+        closeCheckout();
+        closeCart();
+        
+        showToast('Pesanan dikirim! Silakan lanjutkan di WhatsApp', 'success');
+      });
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      if (modal) {
+        modal.remove();
+      }
+    }
+
+    window.addToCart = addToCart;
+    window.removeFromCart = removeFromCart;
+    window.updateCartQuantity = updateCartQuantity;
+    window.toggleCart = toggleCart;
+    window.closeCart = closeCart;
+    window.showCheckout = showCheckout;
+    window.closeCheckout = closeCheckout;
+
+    // Security: Hash password using SHA-256
+    async function hashPassword(password) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password + 'WARKOP_SECURITY_SALT_2024');
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Security: Check login with hashed password
+    async function checkLogin(username, password) {
+      const hashedPassword = await hashPassword(password);
+      return getAdmins().find(a => a.username === username && a.password === hashedPassword);
+    }
+    
+    // Security: Rate limiting for login attempts
+    const loginAttempts = {};
+    function checkRateLimit(username) {
+      const now = Date.now();
+      if (!loginAttempts[username]) {
+        loginAttempts[username] = { count: 1, lastAttempt: now };
+        return true;
+      }
+      
+      const timeDiff = now - loginAttempts[username].lastAttempt;
+      
+      // Reset after 15 minutes
+      if (timeDiff > 15 * 60 * 1000) {
+        loginAttempts[username] = { count: 1, lastAttempt: now };
+        return true;
+      }
+      
+      // Max 5 attempts in 15 minutes
+      if (loginAttempts[username].count >= 5) {
+        const remainingTime = Math.ceil((15 * 60 * 1000 - timeDiff) / 60000);
+        showToast(`Terlalu banyak percobaan. Coba lagi dalam ${remainingTime} menit`, 'error');
+        return false;
+      }
+      
+      loginAttempts[username].count++;
+      loginAttempts[username].lastAttempt = now;
+      return true;
+    }
+    
+    // Security: Sanitize input to prevent XSS
+    function sanitizeInput(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+    
+    // Security: Validate URL to prevent malicious links
+    function isValidUrl(url) {
+      try {
+        const urlObj = new URL(url);
+        return ['http:', 'https:'].includes(urlObj.protocol);
+      } catch {
+        return false;
+      }
+    }
+
+    // Show toast
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast px-6 py-4 rounded-lg shadow-lg text-white ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}`;
+      toast.textContent = message;
+      document.getElementById('toast-container').appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Render functions
+    function render() {
+      applyTheme();
+      const app = document.getElementById('app');
+      
+      stopSliderAutoPlay();
+      currentSlide = 0;
+      
+      if (currentView === 'public') {
+        app.innerHTML = renderPublicSite();
+        updateFloatingWhatsApp();
+        setTimeout(() => startSliderAutoPlay(), 100);
+      } else if (currentView === 'login') {
+        app.innerHTML = renderLogin();
+      } else if (currentView === 'admin') {
+        app.innerHTML = renderAdminDashboard();
+      }
+    }
+
+    function renderSlider() {
+      const sliderImages = getSliderImages();
+      
+      if (sliderImages.length === 0) {
+        return `
+          <div class="slider-container bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm">
+            <div class="flex items-center justify-center h-full text-white">
+              <div class="text-center">
+                <i class="fas fa-images text-6xl mb-4 opacity-50"></i>
+                <p class="text-xl opacity-75">Belum ada gambar slider</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      
+      return `
+        <div class="slider-container" id="slider-container">
+          ${sliderImages.map((img, idx) => `
+            <img src="${img.imageUrl}" alt="Slide ${idx + 1}" class="slider-image ${idx === 0 ? 'active' : ''}" onerror="this.style.display='none'; this.nextElementSibling?.classList.add('active');">
+          `).join('')}
+          
+          ${sliderImages.length > 1 ? `
+            <div class="slider-arrow left" onclick="changeSlide(-1)">
+              <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="slider-arrow right" onclick="changeSlide(1)">
+              <i class="fas fa-chevron-right"></i>
+            </div>
+            
+            <div class="slider-dots">
+              ${sliderImages.map((_, idx) => `
+                <div class="slider-dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderPublicSite() {
+      const settings = getSettings();
+      const menuItems = getMenuItems();
+      
+      const menuByCategory = {
+        'Makanan': menuItems.filter(m => m.category === 'Makanan'),
+        'Cemilan': menuItems.filter(m => m.category === 'Cemilan'),
+        'Minuman': menuItems.filter(m => m.category === 'Minuman'),
+        'Paket': menuItems.filter(m => m.category === 'Paket'),
+        'Katering': menuItems.filter(m => m.category === 'Katering')
+      };
+
+      const activeSocials = settings.socialActive.split(',').filter(s => s);
+
+      return `
+        <!-- Navigation -->
+        <nav class="glass-effect sticky top-0 z-50 shadow-lg">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+              <div class="flex items-center space-x-4">
+                <div class="relative">
+                  <div class="absolute inset-0 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full blur opacity-30 animate-pulse"></div>
+                  <img src="${settings.logoUrl}" alt="Logo" class="logo-img logo-animated relative z-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                  <i class="fas fa-mug-hot text-3xl relative z-10" style="color: var(--primary-color); display: none;"></i>
+                </div>
+                <div class="flex flex-col">
+                  <span class="brand-name font-${settings.brandFont} text-2xl font-extrabold bg-gradient-to-r from-amber-700 to-orange-800 bg-clip-text text-transparent leading-tight">${settings.name}</span>
+                  <p class="text-xs text-gray-600 font-medium italic mt-1">${settings.slogan}</p>
+                </div>
+              </div>
+              <div class="hidden md:flex space-x-1">
+                <a href="#home" class="px-4 py-2 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-amber-100 hover:to-orange-100 transition-all duration-300 transform hover:scale-105" style="color: var(--primary-color);">Beranda</a>
+                <a href="#about" class="px-4 py-2 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-amber-100 hover:to-orange-100 transition-all duration-300 transform hover:scale-105" style="color: var(--primary-color);">Tentang</a>
+                <a href="#menu" class="px-4 py-2 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-amber-100 hover:to-orange-100 transition-all duration-300 transform hover:scale-105" style="color: var(--primary-color);">Menu</a>
+                <a href="#location" class="px-4 py-2 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-amber-100 hover:to-orange-100 transition-all duration-300 transform hover:scale-105" style="color: var(--primary-color);">Lokasi</a>
+                <a href="#contact" class="px-4 py-2 rounded-lg font-semibold hover:bg-gradient-to-r hover:from-amber-100 hover:to-orange-100 transition-all duration-300 transform hover:scale-105" style="color: var(--primary-color);">Kontak</a>
+                ${settings.servicesEnabled ? `
+                  <a href="#services" class="px-4 py-2 rounded-lg font-extrabold hover:bg-gradient-to-r hover:from-amber-100 hover:to-orange-100 transition-all duration-300 transform hover:scale-105" style="color: var(--primary-color);">Jasa Website</a>
+                ` : ''}
+              </div>
+              <div class="flex items-center space-x-3">
+
+  <!-- CART -->
+  <button id="cart-button" onclick="toggleCart()" 
+    class="relative flex items-center justify-center w-12 h-12 rounded-xl 
+           bg-gradient-to-br from-green-400 to-green-600 hover:from-green-500 hover:to-green-700 
+           shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110">
+    <i class="fas fa-shopping-cart text-lg text-white"></i>
+    <span id="cart-count" class="hidden absolute -top-2 -right-2 bg-red-500 text-white text-xs w-6 h-6 flex items-center justify-center rounded-full font-bold">0</span>
+  </button>
+
+  <!-- LOGIN ADMIN -->
+  <button onclick="goToLogin()" 
+    class="flex items-center justify-center w-12 h-12 rounded-xl 
+           bg-gradient-to-br from-gray-600 to-gray-800 
+           hover:from-gray-700 hover:to-gray-900 
+           shadow-lg transition-all duration-300 transform hover:scale-110"
+    title="Login Admin">
+    <i class="fas fa-user-shield text-white text-lg"></i>
+  </button>
+
+</div>
+
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-gradient text-white py-20 relative overflow-hidden">
+          <!-- Decorative Elements -->
+          <div class="absolute top-0 left-0 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl"></div>
+          <div class="absolute bottom-0 right-0 w-96 h-96 bg-white opacity-5 rounded-full blur-3xl"></div>
+          
+          <!-- Coffee Beans Animation -->
+          <div class="absolute inset-0 opacity-10">
+            <i class="fas fa-coffee absolute top-20 left-20 text-6xl animate-bounce" style="animation-delay: 0s;"></i>
+            <i class="fas fa-coffee absolute top-40 right-32 text-4xl animate-bounce" style="animation-delay: 0.5s;"></i>
+            <i class="fas fa-coffee absolute bottom-32 left-40 text-5xl animate-bounce" style="animation-delay: 1s;"></i>
+            <i class="fas fa-coffee absolute bottom-20 right-20 text-7xl animate-bounce" style="animation-delay: 1.5s;"></i>
+          </div>
+          
+          <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="mb-8">
+              ${renderSlider()}
+            </div>
+            <div class="text-center">
+              <div class="inline-block mb-6 px-6 py-3 bg-white/20 backdrop-blur-sm rounded-full animate-pulse">
+                <span class="text-yellow-300 font-bold text-lg">⭐ Kopi Terbaik di Kota ⭐</span>
+              </div>
+              <h1 class="text-6xl md:text-7xl font-black mb-6 drop-shadow-2xl animate-fade-in">
+                <span class="bg-gradient-to-r from-yellow-200 via-orange-200 to-red-200 bg-clip-text text-transparent">
+                  Nikmati Kopi Terbaik
+                </span>
+              </h1>
+              <p class="text-2xl md:text-3xl mb-8 font-bold text-yellow-100 drop-shadow-lg">${settings.slogan}</p>
+              <p class="text-lg mb-10 text-white/90 max-w-2xl mx-auto leading-relaxed">Rasakan sensasi kopi pilihan dengan aroma yang menggugah selera. Tempat yang sempurna untuk bersantai dan menikmati momen berharga Anda.</p>
+              <a href="#menu" class="btn-primary inline-flex items-center px-10 py-5 rounded-full text-white font-bold text-xl shadow-2xl hover:shadow-yellow-500/50 transition-all duration-300 transform hover:scale-110">
+                <i class="fas fa-utensils mr-3 text-2xl"></i>
+                Lihat Menu Kami
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-gradient-to-br from-orange-50 via-white to-amber-50 relative overflow-hidden">
+          <!-- Decorative Background Pattern -->
+          <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 left-10 w-64 h-64 bg-orange-400 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-80 h-80 bg-amber-400 rounded-full blur-3xl"></div>
+          </div>
+          
+          <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-12">
+              <span class="inline-block px-6 py-2 bg-gradient-to-r from-orange-400 to-amber-500 text-white rounded-full font-bold text-sm mb-4 shadow-lg">
+                💖 Tentang Kami
+              </span>
+              <h2 class="text-5xl md:text-6xl font-black mb-6" style="color: var(--primary-color);">
+                <span class="bg-gradient-to-r from-amber-700 to-orange-800 bg-clip-text text-transparent">
+                  Cerita Kami
+                </span>
+              </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <!-- Card 1 -->
+              <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-t-4 border-orange-500">
+                <div class="w-20 h-20 bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl flex items-center justify-center mb-6 mx-auto shadow-lg transform rotate-3 hover:rotate-0 transition-transform">
+                  <i class="fas fa-coffee text-4xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--primary-color);">Kopi Berkualitas</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Biji kopi pilihan terbaik dari perkebunan lokal, diseduh dengan penuh cinta untuk cita rasa sempurna</p>
+              </div>
+              
+              <!-- Card 2 -->
+              <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-t-4 border-amber-500">
+                <div class="w-20 h-20 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-2xl flex items-center justify-center mb-6 mx-auto shadow-lg transform -rotate-3 hover:rotate-0 transition-transform">
+                  <i class="fas fa-heart text-4xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--primary-color);">Suasana Nyaman</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Interior cozy dengan WiFi cepat, tempat sempurna untuk bekerja, belajar, atau quality time bersama keluarga</p>
+              </div>
+              
+              <!-- Card 3 -->
+              <div class="bg-white rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 border-t-4 border-red-500">
+                <div class="w-20 h-20 bg-gradient-to-br from-red-400 to-pink-500 rounded-2xl flex items-center justify-center mb-6 mx-auto shadow-lg transform rotate-3 hover:rotate-0 transition-transform">
+                  <i class="fas fa-smile text-4xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-center" style="color: var(--primary-color);">Pelayanan Ramah</h3>
+                <p class="text-gray-600 text-center leading-relaxed">Tim berpengalaman yang selalu siap melayani dengan senyuman dan perhatian tulus untuk kepuasan Anda</p>
+              </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-gradient-to-br from-white to-orange-50 rounded-3xl p-10 shadow-2xl border border-orange-200">
+              <p class="text-xl text-gray-700 leading-relaxed text-center mb-6">
+                ${settings.name} adalah destinasi kopi favorit yang telah melayani ribuan pecinta kopi sejak berdiri. 
+                Kami berkomitmen memberikan pengalaman terbaik dengan suasana hangat, minuman berkualitas, dan pelayanan yang ramah.
+              </p>
+              <div class="flex justify-center items-center space-x-8 text-center">
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                  <div class="text-4xl font-black bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">1000+</div>
+                  <p class="text-sm text-gray-600 font-semibold">Pelanggan Setia</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                  <div class="text-4xl font-black bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent mb-2">50+</div>
+                  <p class="text-sm text-gray-600 font-semibold">Menu Pilihan</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg">
+                  <div class="text-4xl font-black bg-gradient-to-r from-red-600 to-pink-600 bg-clip-text text-transparent mb-2">⭐⭐⭐⭐⭐</div>
+                  <p class="text-sm text-gray-600 font-semibold">Rating Bintang 5</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-20 bg-gradient-to-br from-gray-50 via-orange-50 to-amber-50 relative">
+          <!-- Decorative Elements -->
+          <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-orange-200 to-amber-200 rounded-full blur-3xl opacity-20"></div>
+          <div class="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-br from-amber-200 to-yellow-200 rounded-full blur-3xl opacity-20"></div>
+          
+          <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+              <span class="inline-block px-6 py-2 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-full font-bold text-sm mb-4 shadow-lg animate-pulse">
+                🍽️ Menu Spesial
+              </span>
+              <h2 class="text-5xl md:text-6xl font-black mb-6">
+                <span class="bg-gradient-to-r from-orange-700 via-red-600 to-pink-600 bg-clip-text text-transparent drop-shadow-lg">
+                  Menu Favorit Kami
+                </span>
+              </h2>
+              <p class="text-xl text-gray-600 max-w-2xl mx-auto">Pilihan menu berkualitas dengan harga terjangkau, dibuat fresh setiap hari</p>
+            </div>
+            
+            ${Object.keys(menuByCategory).map(category => {
+              const items = menuByCategory[category];
+              if (items.length === 0) return '';
+              
+              // Special layout for Katering
+              if (category === 'Katering') {
+                return `
+                  <div class="mb-12">
+                    <h3 class="text-3xl font-bold mb-2 text-center" style="color: var(--secondary-color);">🍱 ${category}</h3>
+                    <p class="text-center text-gray-600 mb-8">Cocok untuk acara kantor, arisan, atau gathering</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      ${items.map(item => `
+                        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl p-6 card-hover border-2 border-gray-100 relative group hover:border-green-400 transition-all duration-300">
+                          ${item.badge ? `<div class="absolute top-4 right-4 bg-green-500 text-white text-xs px-3 py-1 rounded-full font-semibold animate-pulse">${item.badge}</div>` : ''}
+                          <h4 class="font-bold text-xl mb-4 group-hover:text-2xl transition-all duration-300" style="color: var(--primary-color);">${item.name}</h4>
+                          ${item.items ? `
+                            <div class="mb-4 space-y-2">
+                              ${item.items.split(',').map(i => `
+                                <div class="flex items-center text-gray-700 group-hover:translate-x-1 transition-transform duration-300">
+                                  <i class="fas fa-check-circle text-green-500 mr-2 text-sm"></i>
+                                  <span>${i.trim()}</span>
+                                </div>
+                              `).join('')}
+                            </div>
+                          ` : ''}
+                          ${item.description ? `<p class="text-gray-600 text-sm mb-3">${item.description}</p>` : ''}
+                          <div class="flex justify-between items-center pt-4 border-t">
+                            <span class="text-2xl font-bold group-hover:scale-110 transition-transform duration-300" style="color: var(--primary-color);">Rp${item.price.toLocaleString('id-ID')}</span>
+                            <span class="text-sm text-gray-500">/ porsi</span>
+                          </div>
+                          ${item.minOrder ? `<p class="text-center text-sm text-orange-600 font-semibold mt-3">📌 ${item.minOrder}</p>` : ''}
+                          <button onclick='addToCart(${JSON.stringify(item).replace(/'/g, "&apos;")})' class="btn-primary w-full mt-4 py-2 rounded-lg text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-all duration-300 group-hover:shadow-lg">
+                            <i class="fas fa-cart-plus group-hover:animate-bounce"></i>
+                            <span>Tambah ke Keranjang</span>
+                          </button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }
+              
+              // Default layout for other categories
+              return `
+                <div class="mb-12">
+                  <h3 class="text-2xl font-semibold mb-6" style="color: var(--secondary-color);">${category === 'Paket' ? '🎁 ' + category + ' (GRATIS ES TEH)' : category}</h3>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${items.map(item => `
+                      <div class="bg-white rounded-lg overflow-hidden card-hover shadow-sm group relative">
+                        ${item.imageUrl ? `
+                          <div class="relative h-48 bg-gray-100 overflow-hidden">
+                            <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div style="display: none;" class="w-full h-full flex items-center justify-center bg-gray-100">
+                              <i class="fas fa-utensils text-4xl text-gray-300"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                          </div>
+                        ` : ''}
+                        <div class="p-6">
+                          <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-semibold text-lg group-hover:text-xl transition-all duration-300">${item.name}</h4>
+                            <span class="font-bold whitespace-nowrap ml-2 group-hover:scale-110 transition-transform duration-300" style="color: var(--primary-color);">Rp${item.price.toLocaleString('id-ID')}</span>
+                          </div>
+                          ${item.description ? `<p class="text-gray-600 text-sm mb-3">${item.description}</p>` : ''}
+                          ${item.badge ? `<span class="inline-block mt-2 bg-green-100 text-green-700 text-xs px-2 py-1 rounded">${item.badge}</span>` : ''}
+                          <button onclick='addToCart(${JSON.stringify(item).replace(/'/g, "&apos;")})' class="btn-primary w-full mt-4 py-2 rounded-lg text-white font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-all duration-300 group-hover:shadow-lg">
+                            <i class="fas fa-cart-plus group-hover:animate-bounce"></i>
+                            <span>Tambah ke Keranjang</span>
+                          </button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- Services Section -->
+        ${settings.servicesEnabled ? `
+          <section id="services" class="py-20 bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-600 relative overflow-hidden">
+            <!-- Decorative Elements -->
+            <div class="absolute inset-0 opacity-10">
+              <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+              <div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 relative z-10">
+              <!-- Header -->
+              <div class="text-center mb-16">
+                <div class="inline-flex items-center px-6 py-3 bg-white/20 backdrop-blur-sm rounded-full text-white font-bold mb-6 animate-bounce shadow-lg">
+                  <i class="fas fa-laptop-code mr-2 text-xl"></i>
+                  <span class="text-lg">Jasa Pembuatan Website</span>
+                </div>
+                <h2 class="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight drop-shadow-lg">${settings.serviceTitle || 'Butuh Website Profesional?'}</h2>
+                <p class="text-2xl font-bold text-blue-100 mb-4 drop-shadow-md">${settings.serviceTagline || 'Kami siap membantu bisnis Anda hadir secara digital'}</p>
+                <p class="text-lg font-semibold text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-md">${settings.serviceDescription || 'Kami menyediakan jasa pembuatan website profesional dengan harga terjangkau. Cocok untuk bisnis, toko online, company profile, dan kebutuhan digital lainnya.'}</p>
+              </div>
+
+              <!-- Features Grid -->
+              <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                ${(settings.serviceFeatures || 'Design Modern & Responsive\nSEO Friendly\nGratis Domain & Hosting 1 Tahun\nIntegrasi WhatsApp & Media Sosial\nPanel Admin Mudah Digunakan\nGratis Maintenance 3 Bulan\nKonsultasi Gratis\nSupport 24/7').split('\n').map((feature, idx) => feature.trim()).filter(f => f).map((feature, idx) => `
+                  <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 hover:border-white/40 transition-all duration-300 card-hover" style="animation-delay: ${idx * 0.1}s;">
+                    <div class="flex items-start space-x-4">
+                      <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
+                          <i class="fas fa-check text-white text-xl"></i>
+                        </div>
+                      </div>
+                      <div class="flex-1">
+                        <p class="text-white font-semibold text-base leading-relaxed">${feature}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- CTA Section -->
+              <div class="bg-white/10 backdrop-blur-md rounded-3xl p-12 border border-white/20 text-center">
+                <div class="max-w-2xl mx-auto">
+                  <h3 class="text-3xl font-bold text-white mb-4">Siap Wujudkan Website Impian Anda?</h3>
+                  <p class="text-white/90 text-lg mb-8">Hubungi kami sekarang dan dapatkan konsultasi gratis + penawaran khusus!</p>
+                  
+                  <a href="https://wa.me/${settings.phone}?text=${encodeURIComponent(settings.serviceWaMessage || 'Halo, saya tertarik dengan jasa pembuatan website. Bisa tolong jelaskan lebih detail?')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-10 py-5 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold text-xl rounded-full shadow-2xl hover:shadow-green-500/50 transition-all duration-300 transform hover:scale-105">
+                    <i class="fab fa-whatsapp mr-3 text-3xl"></i>
+                    <span>${settings.serviceButtonText || 'Konsultasi Gratis'}</span>
+                  </a>
+                  
+                  <div class="flex items-center justify-center mt-8 space-x-8 text-white/80">
+                    <div class="flex items-center">
+                      <i class="fas fa-shield-check text-2xl mr-2"></i>
+                      <span class="text-sm">Terpercaya</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fas fa-star text-2xl mr-2"></i>
+                      <span class="text-sm">Berkualitas</span>
+                    </div>
+                    <div class="flex items-center">
+                      <i class="fas fa-headset text-2xl mr-2"></i>
+                      <span class="text-sm">Support 24/7</span>
+                    </div>
+                  </div>
+                  
+                  <p class="text-white/70 text-sm mt-6 flex items-center justify-center">
+                    <i class="fas fa-gift mr-2"></i>
+                    Penawaran khusus untuk pelanggan ${settings.name}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- Location Section -->
+        <section id="location" class="py-16 bg-white">
+          <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-8" style="color: var(--primary-color);">Kunjungi Kami</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <div class="bg-gray-100 rounded-lg p-6">
+                  <h3 class="font-semibold text-lg mb-4">Informasi Lokasi</h3>
+                  <div class="space-y-3">
+                    <div class="flex items-start">
+                      <i class="fas fa-map-marker-alt mt-1 mr-3" style="color: var(--primary-color);"></i>
+                      <span>${settings.address}</span>
+                    </div>
+                    <div class="flex items-start">
+                      <i class="fas fa-clock mt-1 mr-3" style="color: var(--primary-color);"></i>
+                      <span>${settings.hours}</span>
+                    </div>
+                  </div>
+                  
+                  <!-- Delivery Order Illustration -->
+                  <div class="mt-6 bg-white rounded-lg p-4 border-2 border-dashed border-red-300">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto max-w-xs mx-auto">
+                      <!-- Background decorative elements -->
+                      <circle cx="100" cy="100" r="60" fill="#FF6B6B" opacity="0.1"/>
+                      <circle cx="700" cy="320" r="80" fill="#51CF66" opacity="0.1"/>
+                      <circle cx="650" cy="80" r="40" fill="#FFD43B" opacity="0.1"/>
+                      
+                      <!-- Road -->
+                      <rect x="0" y="280" width="800" height="120" fill="#E9ECEF"/>
+                      <line x1="0" y1="340" x2="800" y2="340" stroke="#CED4DA" stroke-width="4" stroke-dasharray="30 20"/>
+                      
+                      <!-- Delivery scooter body -->
+                      <ellipse cx="480" cy="310" rx="55" ry="50" fill="#FF4444"/>
+                      <rect x="430" y="280" width="100" height="40" rx="10" fill="#FF4444"/>
+                      <rect x="510" y="290" width="30" height="35" rx="5" fill="#CC0000"/>
+                      
+                      <!-- Food delivery box -->
+                      <rect x="380" y="250" width="70" height="60" rx="8" fill="#51CF66"/>
+                      <rect x="390" y="260" width="50" height="15" rx="3" fill="#FFF" opacity="0.9"/>
+                      <rect x="395" y="280" width="40" height="3" fill="#FFF" opacity="0.7"/>
+                      <rect x="395" y="288" width="40" height="3" fill="#FFF" opacity="0.7"/>
+                      <circle cx="430" cy="265" r="8" fill="#FFD43B"/>
+                      <path d="M 426 265 L 430 269 L 438 259" stroke="#51CF66" stroke-width="2" fill="none" stroke-linecap="round"/>
+                      
+                      <!-- Courier body -->
+                      <ellipse cx="470" cy="240" rx="25" ry="30" fill="#51CF66"/>
+                      
+                      <!-- Courier head -->
+                      <circle cx="470" cy="200" r="20" fill="#FFC9A5"/>
+                      
+                      <!-- Helmet -->
+                      <path d="M 450 205 Q 450 180 470 180 Q 490 180 490 205 Z" fill="#CC0000"/>
+                      <ellipse cx="470" cy="205" rx="22" ry="8" fill="#CC0000"/>
+                      <circle cx="475" cy="200" r="6" fill="#FFF" opacity="0.4"/>
+                      
+                      <!-- Courier arms -->
+                      <line x1="460" y1="245" x2="500" y2="265" stroke="#FFC9A5" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="500" cy="265" r="6" fill="#FFC9A5"/>
+                      <line x1="450" y1="245" x2="420" y2="275" stroke="#FFC9A5" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="420" cy="275" r="6" fill="#FFC9A5"/>
+                      
+                      <!-- Scooter handles -->
+                      <rect x="495" y="260" width="35" height="8" rx="4" fill="#2B2B2B"/>
+                      <circle cx="530" cy="264" r="5" fill="#CED4DA"/>
+                      
+                      <!-- Scooter wheels -->
+                      <circle cx="420" cy="330" r="25" fill="#2B2B2B"/>
+                      <circle cx="420" cy="330" r="15" fill="#CED4DA"/>
+                      <circle cx="420" cy="330" r="8" fill="#2B2B2B"/>
+                      <circle cx="530" cy="330" r="25" fill="#2B2B2B"/>
+                      <circle cx="530" cy="330" r="15" fill="#CED4DA"/>
+                      <circle cx="530" cy="330" r="8" fill="#2B2B2B"/>
+                      
+                      <!-- Motion lines -->
+                      <line x1="340" y1="250" x2="370" y2="250" stroke="#CED4DA" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                      <line x1="330" y1="270" x2="365" y2="270" stroke="#CED4DA" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                      <line x1="350" y1="290" x2="380" y2="290" stroke="#CED4DA" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+                      
+                      <!-- "DELIVERY ORDER" Text -->
+                      <text x="400" y="120" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="#2B2B2B" text-anchor="middle">
+                        DELIVERY
+                      </text>
+                      <text x="400" y="180" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="#FF4444" text-anchor="middle">
+                        ORDER
+                      </text>
+                      
+                      <!-- Decorative elements around text -->
+                      <circle cx="220" cy="100" r="8" fill="#51CF66"/>
+                      <circle cx="580" cy="100" r="8" fill="#51CF66"/>
+                      <circle cx="240" cy="160" r="6" fill="#FFD43B"/>
+                      <circle cx="560" cy="160" r="6" fill="#FFD43B"/>
+                      
+                      <!-- Speed effect circles -->
+                      <circle cx="300" cy="310" r="4" fill="#ADB5BD" opacity="0.5"/>
+                      <circle cx="320" cy="325" r="4" fill="#ADB5BD" opacity="0.5"/>
+                      <circle cx="310" cy="295" r="4" fill="#ADB5BD" opacity="0.5"/>
+                    </svg>
+                    
+                    <div class="mt-4 text-center">
+                      <p class="text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-motorcycle mr-2 text-red-600"></i>
+                        Layanan Pesan Antar Tersedia
+                      </p>
+                      <a href="https://wa.me/${settings.phone}?text=${encodeURIComponent('Halo, saya ingin pesan antar untuk menu...')}" target="_blank" rel="noopener noreferrer" class="inline-block bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-3 rounded-full font-semibold text-sm shadow-lg transition-all duration-300 transform hover:scale-105">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i>
+                        Pesan Sekarang via WhatsApp
+                      </a>
+                      <p class="text-xs text-gray-500 mt-3">
+                        <i class="fas fa-clock mr-1"></i>
+                        Estimasi pengiriman 30-45 menit
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="rounded-lg overflow-hidden h-80">
+                  ${settings.mapLink && settings.mapLink !== 'https://maps.google.com' ? `
+                    <iframe 
+                      src="${extractEmbedUrl(settings.mapLink)}" 
+                      width="100%" 
+                      height="100%" 
+                      style="border:0;" 
+                      allowfullscreen="" 
+                      loading="lazy" 
+                      referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                  ` : `
+                    <div class="bg-gray-200 rounded-lg h-full flex items-center justify-center">
+                      <div class="text-center">
+                        <i class="fas fa-map text-6xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-600">Google Maps Preview</p>
+                      </div>
+                    </div>
+                  `}
+                </div>
+                <a href="${settings.mapLink}" target="_blank" rel="noopener noreferrer" class="btn-primary block text-center px-6 py-3 rounded-lg text-white font-semibold mt-4">
+                  <i class="fas fa-directions mr-2"></i>Petunjuk Arah
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gray-50">
+          <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-8" style="color: var(--primary-color);">Hubungi Kami</h2>
+            <div class="max-w-2xl mx-auto text-center">
+              <div class="bg-white rounded-lg p-8 shadow-lg mb-6">
+                <i class="fab fa-whatsapp text-5xl text-green-500 mb-4"></i>
+                <h3 class="text-xl font-semibold mb-4">Hubungi Kami via WhatsApp</h3>
+                <a href="https://wa.me/${settings.phone}" target="_blank" rel="noopener noreferrer" class="btn-primary inline-block px-8 py-3 rounded-full text-white font-semibold">
+                  Chat WhatsApp
+                </a>
+              </div>
+              
+              ${activeSocials.length > 0 ? `
+                <div class="flex justify-center space-x-6">
+                  ${activeSocials.map(social => {
+                    const icons = {
+                      instagram: { icon: 'fab fa-instagram', url: `https://instagram.com/${settings.instagram || ''}`, color: '#E4405F' },
+                      tiktok: { icon: 'fab fa-tiktok', url: `https://tiktok.com/@${settings.tiktok || ''}`, color: '#000000' },
+                      youtube: { icon: 'fab fa-youtube', url: `https://youtube.com/@${settings.youtube || ''}`, color: '#FF0000' },
+                      facebook: { icon: 'fab fa-facebook', url: `https://facebook.com/${settings.facebook || ''}`, color: '#1877F2' }
+                    };
+                    const s = icons[social];
+                    if (!s || !settings[social]) return '';
+                    return `
+                      <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-4xl hover:scale-110 transition" style="color: ${s.color};">
+                        <i class="${s.icon}"></i>
+                      </a>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="hero-gradient text-white py-8">
+          <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-2">${settings.footerText ? settings.footerText.replace('[NAMA_WARKOP]', settings.name) : `© ${new Date().getFullYear()} ${settings.name}. All rights reserved.`}</p>
+            <p class="text-sm opacity-80">${settings.footerAddress ? settings.footerAddress.replace('[ALAMAT_LENGKAP]', settings.address) : settings.address}</p>
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderLogin() {
+      const settings = getSettings();
+      
+      const bgStyle = settings.loginBgUrl 
+        ? `background-image: url('${settings.loginBgUrl}'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed;`
+        : 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);';
+      
+      return `
+        <div class="min-h-screen w-full flex items-center justify-center px-4" style="${bgStyle}">
+          <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+          
+          <div class="w-full max-w-5xl relative z-10 grid md:grid-cols-2 gap-8 items-center">
+            <!-- Tentang Section -->
+            <div class="text-white space-y-6 hidden md:block">
+              <div class="mb-8">
+                <img src="${settings.logoUrl}" alt="Logo" class="logo-animated mb-4" style="width: 100px; height: 100px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <i class="fas fa-mug-hot text-6xl mb-4" style="display: none;"></i>
+              </div>
+              <h1 class="text-4xl font-bold mb-4">${settings.name}</h1>
+              <p class="text-xl opacity-90 mb-6">${settings.slogan}</p>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <i class="fas fa-coffee text-2xl mr-4 mt-1"></i>
+                  <div>
+                    <h3 class="font-semibold text-lg mb-1">Kopi Berkualitas</h3>
+                    <p class="opacity-80">Kami menyajikan kopi pilihan dengan cita rasa terbaik untuk menemani hari Anda</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <i class="fas fa-users text-2xl mr-4 mt-1"></i>
+                  <div>
+                    <h3 class="font-semibold text-lg mb-1">Suasana Nyaman</h3>
+                    <p class="opacity-80">Tempat yang nyaman untuk berkumpul, bekerja, atau sekadar bersantai</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <i class="fas fa-heart text-2xl mr-4 mt-1"></i>
+                  <div>
+                    <h3 class="font-semibold text-lg mb-1">Pelayanan Ramah</h3>
+                    <p class="opacity-80">Tim kami siap melayani dengan sepenuh hati untuk kepuasan Anda</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="bg-white p-8 rounded-xl shadow-2xl w-full">
+              <div class="text-center mb-6">
+                <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                  <i class="fas fa-user-shield text-3xl text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Admin Login</h2>
+                <p class="text-gray-600 text-sm">Masuk ke dashboard admin</p>
+              </div>
+              <form id="login-form" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Username</label>
+                  <div class="relative">
+                    <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="login-username" class="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masukkan username" required>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2">Password</label>
+                  <div class="relative">
+                    <i class="fas fa-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="password" id="login-password" class="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Masukkan password" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg text-white font-semibold text-base hover:shadow-lg transition">
+                  <i class="fas fa-sign-in-alt mr-2"></i>Masuk
+                </button>
+                <button type="button" onclick="currentView='public'; render();" class="w-full py-2 text-gray-600 hover:text-gray-800 text-sm transition">
+                  <i class="fas fa-arrow-left mr-2"></i>Kembali ke Website
+                </button>
+              </form>
+
+              <!-- Mobile Tentang -->
+              <div class="md:hidden mt-6 pt-6 border-t">
+                <p class="text-center text-sm text-gray-600 mb-3">
+                  <i class="fas fa-info-circle mr-1"></i>${settings.name}
+                </p>
+                <p class="text-center text-xs text-gray-500">${settings.slogan}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminDashboard() {
+      const settings = getSettings();
+      
+      return `
+        <div class="flex h-full">
+          <!-- Sidebar -->
+          <div class="w-64 hero-gradient text-white">
+            <div class="p-6">
+              <div class="flex items-center mb-8">
+                <img src="${settings.logoUrl}" alt="Logo" class="logo-img logo-animated mr-3" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <i class="fas fa-crown text-2xl mr-3" style="display: none;"></i>
+                <div>
+                  <h3 class="font-bold">Dashboard Admin</h3>
+                  <p class="text-xs opacity-80">${currentUser?.username}</p>
+                </div>
+              </div>
+              <nav class="space-y-2">
+                <button onclick="showAdminSection('dashboard')" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition">
+                  <i class="fas fa-chart-line mr-3"></i>Dashboard
+                </button>
+                <button onclick="showAdminSection('settings')" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition">
+                  <i class="fas fa-cog mr-3"></i>Pengaturan Website
+                </button>
+                <button onclick="showAdminSection('menu')" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition">
+                  <i class="fas fa-utensils mr-3"></i>Kelola Menu
+                </button>
+                <button onclick="showAdminSection('slider')" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition">
+                  <i class="fas fa-images mr-3"></i>Kelola Slider
+                </button>
+                <button onclick="showAdminSection('admins')" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition">
+                  <i class="fas fa-users-cog mr-3"></i>Kelola Admin
+                </button>
+                <button onclick="showAdminSection('services')" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition">
+                  <i class="fas fa-code mr-3"></i>Jasa Pembuatan Web
+                </button>
+                <button onclick="logout()" class="w-full text-left px-4 py-2 rounded hover:bg-white hover:bg-opacity-10 transition mt-8">
+                  <i class="fas fa-sign-out-alt mr-3"></i>Logout
+                </button>
+              </nav>
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="flex-1 overflow-auto bg-gray-50">
+            <div class="p-8">
+              <div id="admin-content"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showAdminSection(section) {
+      const content = document.getElementById('admin-content');
+      
+      if (section === 'dashboard') {
+        content.innerHTML = renderDashboardSection();
+      } else if (section === 'settings') {
+        content.innerHTML = renderSettingsSection();
+      } else if (section === 'menu') {
+        content.innerHTML = renderMenuSection();
+      } else if (section === 'slider') {
+        content.innerHTML = renderSliderSection();
+      } else if (section === 'admins') {
+        content.innerHTML = renderAdminsSection();
+      } else if (section === 'services') {
+        content.innerHTML = renderServicesSection();
+      }
+    }
+
+    function renderDashboardSection() {
+      const menuItems = getMenuItems();
+      const admins = getAdmins();
+      const sliderImages = getSliderImages();
+      const allMenuItems = allRecords.filter(r => r.type === 'menu');
+      
+      const menuByCategory = {
+        'Makanan': allMenuItems.filter(m => m.category === 'Makanan').length,
+        'Cemilan': allMenuItems.filter(m => m.category === 'Cemilan').length,
+        'Minuman': allMenuItems.filter(m => m.category === 'Minuman').length,
+        'Paket': allMenuItems.filter(m => m.category === 'Paket').length,
+        'Katering': allMenuItems.filter(m => m.category === 'Katering').length
+      };
+      
+      return `
+        <h2 class="text-3xl font-bold mb-8">Dashboard</h2>
+        
+        <!-- Statistics Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-lg p-6 card-hover">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-blue-100 text-sm mb-1">Total Menu</p>
+                <p class="text-3xl font-bold">${allMenuItems.length}</p>
+              </div>
+              <i class="fas fa-utensils text-4xl opacity-50"></i>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-lg p-6 card-hover">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-green-100 text-sm mb-1">Menu Aktif</p>
+                <p class="text-3xl font-bold">${menuItems.length}</p>
+              </div>
+              <i class="fas fa-check-circle text-4xl opacity-50"></i>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-pink-500 to-pink-600 text-white rounded-lg p-6 card-hover">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-pink-100 text-sm mb-1">Gambar Slider</p>
+                <p class="text-3xl font-bold">${sliderImages.length}</p>
+              </div>
+              <i class="fas fa-images text-4xl opacity-50"></i>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-lg p-6 card-hover">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-purple-100 text-sm mb-1">Total Admin</p>
+                <p class="text-3xl font-bold">${admins.length}</p>
+              </div>
+              <i class="fas fa-users-cog text-4xl opacity-50"></i>
+            </div>
+          </div>
+          
+          <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-lg p-6 card-hover">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-orange-100 text-sm mb-1">Kategori</p>
+                <p class="text-3xl font-bold">5</p>
+              </div>
+              <i class="fas fa-layer-group text-4xl opacity-50"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu by Category -->
+        <div class="bg-white rounded-lg p-6 shadow mb-6">
+          <h3 class="text-xl font-semibold mb-4">Menu per Kategori</h3>
+          <div class="space-y-3">
+            ${Object.keys(menuByCategory).map(cat => `
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-circle text-xs mr-3" style="color: var(--primary-color);"></i>
+                  <span class="font-medium">${cat}</span>
+                </div>
+                <span class="px-4 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
+                  ${menuByCategory[cat]} item
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-lg p-6 shadow">
+          <h3 class="text-xl font-semibold mb-4">Aksi Cepat</h3>
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <button onclick="showAdminSection('menu'); showMenuForm();" class="p-4 border-2 border-dashed rounded-lg hover:border-solid hover:bg-gray-50 transition text-center">
+              <i class="fas fa-plus-circle text-3xl mb-2" style="color: var(--primary-color);"></i>
+              <p class="text-sm font-medium">Tambah Menu</p>
+            </button>
+            <button onclick="showAdminSection('slider'); showSliderForm();" class="p-4 border-2 border-dashed rounded-lg hover:border-solid hover:bg-gray-50 transition text-center">
+              <i class="fas fa-image text-3xl mb-2" style="color: var(--primary-color);"></i>
+              <p class="text-sm font-medium">Tambah Slider</p>
+            </button>
+            <button onclick="showAdminSection('settings');" class="p-4 border-2 border-dashed rounded-lg hover:border-solid hover:bg-gray-50 transition text-center">
+              <i class="fas fa-cog text-3xl mb-2" style="color: var(--primary-color);"></i>
+              <p class="text-sm font-medium">Pengaturan</p>
+            </button>
+            <button onclick="showAdminSection('admins'); setTimeout(() => showAdminForm(null), 100);" class="p-4 border-2 border-dashed rounded-lg hover:border-solid hover:bg-gray-50 transition text-center">
+              <i class="fas fa-user-plus text-3xl mb-2" style="color: var(--primary-color);"></i>
+              <p class="text-sm font-medium">Tambah Admin</p>
+            </button>
+            <button onclick="currentView='public'; render();" class="p-4 border-2 border-dashed rounded-lg hover:border-solid hover:bg-gray-50 transition text-center">
+              <i class="fas fa-eye text-3xl mb-2" style="color: var(--primary-color);"></i>
+              <p class="text-sm font-medium">Lihat Website</p>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Slider functions
+    function startSliderAutoPlay() {
+      const sliderImages = getSliderImages();
+      if (sliderImages.length <= 1) return;
+      
+      sliderInterval = setInterval(() => {
+        changeSlide(1);
+      }, 5000);
+    }
+
+    function stopSliderAutoPlay() {
+      if (sliderInterval) {
+        clearInterval(sliderInterval);
+        sliderInterval = null;
+      }
+    }
+
+    function changeSlide(direction) {
+      const sliderImages = getSliderImages();
+      if (sliderImages.length === 0) return;
+      
+      const images = document.querySelectorAll('.slider-image');
+      const dots = document.querySelectorAll('.slider-dot');
+      
+      images[currentSlide]?.classList.remove('active');
+      dots[currentSlide]?.classList.remove('active');
+      
+      currentSlide = (currentSlide + direction + sliderImages.length) % sliderImages.length;
+      
+      images[currentSlide]?.classList.add('active');
+      dots[currentSlide]?.classList.add('active');
+    }
+
+    function goToSlide(index) {
+      const sliderImages = getSliderImages();
+      if (sliderImages.length === 0) return;
+      
+      const images = document.querySelectorAll('.slider-image');
+      const dots = document.querySelectorAll('.slider-dot');
+      
+      images[currentSlide]?.classList.remove('active');
+      dots[currentSlide]?.classList.remove('active');
+      
+      currentSlide = index;
+      
+      images[currentSlide]?.classList.add('active');
+      dots[currentSlide]?.classList.add('active');
+      
+      stopSliderAutoPlay();
+      startSliderAutoPlay();
+    }
+
+    window.changeSlide = changeSlide;
+    window.goToSlide = goToSlide;
+
+    // Floating WhatsApp
+    function updateFloatingWhatsApp() {
+      const settings = getSettings();
+      const floatingWa = document.getElementById('floating-whatsapp');
+      
+      if (settings.phone && currentView === 'public') {
+        floatingWa.href = `https://wa.me/${settings.phone}`;
+        floatingWa.classList.remove('hidden');
+      } else {
+        floatingWa.classList.add('hidden');
+      }
+    }
+
+    // Login
+    document.addEventListener('DOMContentLoaded', () => {
+      const app = document.getElementById('app');
+      
+      app.addEventListener('submit', async (e) => {
+        if (e.target.id === 'login-form') {
+          e.preventDefault();
+          
+          const username = document.getElementById('login-username').value;
+          const password = document.getElementById('login-password').value;
+          
+          if (!checkRateLimit(username)) {
+            return;
+          }
+          
+          const admin = await checkLogin(username, password);
+          
+          if (admin) {
+            isLoggedIn = true;
+            currentUser = admin;
+            currentView = 'admin';
+            render();
+            showAdminSection('dashboard');
+            showToast('Login berhasil!', 'success');
+          } else {
+            showToast('Username atau password salah!', 'error');
+          }
+        }
+      });
+      
+      loadData().then(() => {
+        render();
+      });
+    });
+
+    function logout() {
+      isLoggedIn = false;
+      currentUser = null;
+      currentView = 'public';
+      render();
+      showToast('Logout berhasil', 'success');
+    }
+
+    window.logout = logout;
+    window.showAdminSection = showAdminSection;
+
+    // Settings Section
+    function renderSettingsSection() {
+      const settings = getSettings();
+      
+      return `
+        <h2 class="text-3xl font-bold mb-8">Pengaturan Website</h2>
+        
+        <form id="settings-form" class="space-y-6">
+          <!-- Basic Info -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Informasi Dasar</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Nama Warkop *</label>
+                <input type="text" id="settings-name" value="${settings.name}" class="w-full px-4 py-2 border rounded-lg" required>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Slogan</label>
+                <input type="text" id="settings-slogan" value="${settings.slogan}" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Nomor WhatsApp *</label>
+                <input type="tel" id="settings-phone" value="${settings.phone}" placeholder="6281234567890" class="w-full px-4 py-2 border rounded-lg" required>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Jam Operasional</label>
+                <input type="text" id="settings-hours" value="${settings.hours}" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium mb-2">Alamat</label>
+                <textarea id="settings-address" class="w-full px-4 py-2 border rounded-lg" rows="2">${settings.address}</textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branding -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Branding</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">URL Logo</label>
+                <input type="url" id="settings-logo" value="${settings.logoUrl}" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Font Brand</label>
+                <select id="settings-brand-font" class="w-full px-4 py-2 border rounded-lg">
+                  <option value="bebas" ${settings.brandFont === 'bebas' ? 'selected' : ''}>Bebas Neue</option>
+                  <option value="pacifico" ${settings.brandFont === 'pacifico' ? 'selected' : ''}>Pacifico</option>
+                  <option value="righteous" ${settings.brandFont === 'righteous' ? 'selected' : ''}>Righteous</option>
+                  <option value="russo" ${settings.brandFont === 'russo' ? 'selected' : ''}>Russo One</option>
+                  <option value="anton" ${settings.brandFont === 'anton' ? 'selected' : ''}>Anton</option>
+                  <option value="marker" ${settings.brandFont === 'marker' ? 'selected' : ''}>Permanent Marker</option>
+                  <option value="lobster" ${settings.brandFont === 'lobster' ? 'selected' : ''}>Lobster</option>
+                  <option value="dancing" ${settings.brandFont === 'dancing' ? 'selected' : ''}>Dancing Script</option>
+                  <option value="oswald" ${settings.brandFont === 'oswald' ? 'selected' : ''}>Oswald</option>
+                  <option value="abril" ${settings.brandFont === 'abril' ? 'selected' : ''}>Abril Fatface</option>
+                  <option value="bangers" ${settings.brandFont === 'bangers' ? 'selected' : ''}>Bangers</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">URL Background Login (opsional)</label>
+                <input type="url" id="settings-login-bg" value="${settings.loginBgUrl || ''}" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Theme -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Tema Warna</h3>
+            <div class="grid md:grid-cols-4 gap-4 mb-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Preset Tema</label>
+                <select id="settings-theme-preset" class="w-full px-4 py-2 border rounded-lg" onchange="applyThemePreset()">
+                  <option value="coffee" ${settings.themePreset === 'coffee' ? 'selected' : ''}>Coffee (Coklat)</option>
+                  <option value="elegant" ${settings.themePreset === 'elegant' ? 'selected' : ''}>Elegant (Hitam)</option>
+                  <option value="green" ${settings.themePreset === 'green' ? 'selected' : ''}>Green (Hijau)</option>
+                  <option value="warm" ${settings.themePreset === 'warm' ? 'selected' : ''}>Warm (Orange)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Warna Utama</label>
+                <input type="color" id="settings-primary-color" value="${settings.primaryColor}" class="w-full h-10 border rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Warna Sekunder</label>
+                <input type="color" id="settings-secondary-color" value="${settings.secondaryColor}" class="w-full h-10 border rounded-lg">
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Warna Tombol</label>
+                <input type="color" id="settings-button-color" value="${settings.buttonColor}" class="w-full h-10 border rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Metode Pembayaran</h3>
+            <div class="space-y-4">
+              <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-3">
+                  <input type="checkbox" id="payment-gopay" ${settings.paymentGopayActive ? 'checked' : ''} class="mr-3">
+                  <label class="font-semibold">GoPay</label>
+                </div>
+                <input type="tel" id="payment-gopay-number" value="${settings.paymentGopayNumber || ''}" placeholder="08123456789" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              
+              <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-3">
+                  <input type="checkbox" id="payment-dana" ${settings.paymentDanaActive ? 'checked' : ''} class="mr-3">
+                  <label class="font-semibold">DANA</label>
+                </div>
+                <input type="tel" id="payment-dana-number" value="${settings.paymentDanaNumber || ''}" placeholder="08123456789" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              
+              <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-3">
+                  <input type="checkbox" id="payment-brimo" ${settings.paymentBrimoActive ? 'checked' : ''} class="mr-3">
+                  <label class="font-semibold">Transfer Bank</label>
+                </div>
+                <div class="grid md:grid-cols-3 gap-3">
+                  <input type="text" id="payment-bank-name" value="${settings.paymentBankName || ''}" placeholder="Nama Bank (BRI, BCA, dll)" class="w-full px-4 py-2 border rounded-lg">
+                  <input type="text" id="payment-bank-account" value="${settings.paymentBankAccount || ''}" placeholder="No. Rekening" class="w-full px-4 py-2 border rounded-lg">
+                  <input type="text" id="payment-bank-holder" value="${settings.paymentBankHolder || ''}" placeholder="Nama Pemilik" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+              </div>
+              
+              <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-3">
+                  <input type="checkbox" id="payment-cod" ${settings.paymentCodActive ? 'checked' : ''} class="mr-3">
+                  <label class="font-semibold">Bayar di Tempat (COD)</label>
+                </div>
+                <input type="text" id="payment-cod-notes" value="${settings.paymentCodNotes || ''}" placeholder="Catatan (opsional)" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Maps -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Google Maps</h3>
+            <div>
+              <label class="block text-sm font-medium mb-2">Link Google Maps</label>
+              <input type="url" id="settings-map" value="${settings.mapLink}" class="w-full px-4 py-2 border rounded-lg" placeholder="https://maps.app.goo.gl/xxxxx">
+              <p class="text-sm text-gray-600 mt-2">Cara: Buka Google Maps → Cari lokasi → Klik "Bagikan" → Salin link</p>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Media Sosial</h3>
+            <div class="space-y-3">
+              <div class="flex items-center">
+                <input type="checkbox" id="social-instagram" ${settings.socialActive.includes('instagram') ? 'checked' : ''} class="mr-3">
+                <i class="fab fa-instagram text-xl mr-3" style="color: #E4405F;"></i>
+                <input type="text" id="settings-instagram" value="${settings.instagram || ''}" placeholder="username" class="flex-1 px-4 py-2 border rounded-lg">
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="social-tiktok" ${settings.socialActive.includes('tiktok') ? 'checked' : ''} class="mr-3">
+                <i class="fab fa-tiktok text-xl mr-3"></i>
+                <input type="text" id="settings-tiktok" value="${settings.tiktok || ''}" placeholder="@username" class="flex-1 px-4 py-2 border rounded-lg">
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="social-youtube" ${settings.socialActive.includes('youtube') ? 'checked' : ''} class="mr-3">
+                <i class="fab fa-youtube text-xl mr-3" style="color: #FF0000;"></i>
+                <input type="text" id="settings-youtube" value="${settings.youtube || ''}" placeholder="@channel" class="flex-1 px-4 py-2 border rounded-lg">
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="social-facebook" ${settings.socialActive.includes('facebook') ? 'checked' : ''} class="mr-3">
+                <i class="fab fa-facebook text-xl mr-3" style="color: #1877F2;"></i>
+                <input type="text" id="settings-facebook" value="${settings.facebook || ''}" placeholder="username" class="flex-1 px-4 py-2 border rounded-lg">
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="bg-white rounded-lg p-6 shadow">
+            <h3 class="text-xl font-semibold mb-4">Footer</h3>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-sm font-medium mb-2">Teks Footer</label>
+                <input type="text" id="settings-footer-text" value="${settings.footerText}" class="w-full px-4 py-2 border rounded-lg" placeholder="© 2024 [NAMA_WARKOP]. All rights reserved.">
+                <p class="text-sm text-gray-600 mt-1">Gunakan [NAMA_WARKOP] untuk nama otomatis</p>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Alamat Footer</label>
+                <input type="text" id="settings-footer-address" value="${settings.footerAddress}" class="w-full px-4 py-2 border rounded-lg" placeholder="[ALAMAT_LENGKAP]">
+                <p class="text-sm text-gray-600 mt-1">Gunakan [ALAMAT_LENGKAP] untuk alamat otomatis</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-primary px-8 py-3 rounded-lg text-white font-semibold">
+              <i class="fas fa-save mr-2"></i>Simpan Pengaturan
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    // Apply theme preset
+    window.applyThemePreset = function() {
+      const preset = document.getElementById('settings-theme-preset').value;
+      const colors = themePresets[preset];
+      
+      document.getElementById('settings-primary-color').value = colors.primary;
+      document.getElementById('settings-secondary-color').value = colors.secondary;
+      document.getElementById('settings-button-color').value = colors.button;
+    };
+
+    // Menu Section
+    function renderMenuSection() {
+      const menuItems = allRecords.filter(r => r.type === 'menu');
+      
+      return `
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-3xl font-bold">Kelola Menu</h2>
+          <button onclick="showMenuForm()" class="btn-primary px-6 py-3 rounded-lg text-white font-semibold">
+            <i class="fas fa-plus mr-2"></i>Tambah Menu
+          </button>
+        </div>
+
+        <div id="menu-form-container"></div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <table class="w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Gambar</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kategori</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Harga</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              ${menuItems.length === 0 ? `
+                <tr>
+                  <td colspan="6" class="px-6 py-8 text-center text-gray-500">
+                    <i class="fas fa-utensils text-4xl mb-2 opacity-50"></i>
+                    <p>Belum ada menu. Klik "Tambah Menu" untuk mulai.</p>
+                  </td>
+                </tr>
+              ` : menuItems.map(item => `
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-4">
+                    ${item.imageUrl ? `
+                      <img src="${item.imageUrl}" alt="${item.name}" class="w-16 h-16 object-cover rounded" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                      <div style="display: none;" class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center">
+                        <i class="fas fa-utensils text-gray-400"></i>
+                      </div>
+                    ` : `
+                      <div class="w-16 h-16 bg-gray-100 rounded flex items-center justify-center">
+                        <i class="fas fa-utensils text-gray-400"></i>
+                      </div>
+                    `}
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="font-medium">${item.name}</div>
+                    ${item.description ? `<div class="text-sm text-gray-500">${item.description.substring(0, 50)}${item.description.length > 50 ? '...' : ''}</div>` : ''}
+                  </td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">${item.category}</span>
+                  </td>
+                  <td class="px-6 py-4 font-semibold">Rp${item.price.toLocaleString('id-ID')}</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs rounded-full ${item.active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                      ${item.active ? 'Aktif' : 'Nonaktif'}
+                    </span>
+                  </td>
+                  <td class="px-6 py-4">
+                    <button onclick='editMenuItem("${item.id}")' class="text-blue-600 hover:text-blue-800 mr-3">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button onclick='deleteMenuItem("${item.id}")' class="text-red-600 hover:text-red-800">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    window.showMenuForm = function(item = null) {
+      editingItem = item;
+      const container = document.getElementById('menu-form-container');
+      
+      container.innerHTML = `
+        <div class="bg-white rounded-lg p-6 shadow mb-6">
+          <h3 class="text-xl font-semibold mb-4">${item ? 'Edit Menu' : 'Tambah Menu Baru'}</h3>
+          <form id="menu-form" class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Nama Menu *</label>
+                <input type="text" id="menu-name" value="${item?.name || ''}" class="w-full px-4 py-2 border rounded-lg" required>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Kategori *</label>
+                <select id="menu-category" class="w-full px-4 py-2 border rounded-lg" required>
+                  <option value="Makanan" ${item?.category === 'Makanan' ? 'selected' : ''}>Makanan</option>
+                  <option value="Cemilan" ${item?.category === 'Cemilan' ? 'selected' : ''}>Cemilan</option>
+                  <option value="Minuman" ${item?.category === 'Minuman' ? 'selected' : ''}>Minuman</option>
+                  <option value="Paket" ${item?.category === 'Paket' ? 'selected' : ''}>Paket</option>
+                  <option value="Katering" ${item?.category === 'Katering' ? 'selected' : ''}>Katering</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Harga *</label>
+                <input type="number" id="menu-price" value="${item?.price || ''}" class="w-full px-4 py-2 border rounded-lg" required>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">URL Gambar</label>
+                <input type="url" id="menu-image" value="${item?.imageUrl || ''}" class="w-full px-4 py-2 border rounded-lg" oninput="previewMenuImage(this.value)">
+                <div id="menu-image-preview" class="mt-3 ${item?.imageUrl ? '' : 'hidden'}">
+                  <p class="text-sm text-gray-600 mb-2">Preview:</p>
+                  <div class="relative w-full h-48 bg-gray-100 rounded-lg overflow-hidden">
+                    <img id="menu-preview-img" src="${item?.imageUrl || ''}" alt="Preview" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none;" class="w-full h-full flex items-center justify-center text-gray-400">
+                      <div class="text-center">
+                        <i class="fas fa-exclamation-circle text-4xl mb-2"></i>
+                        <p class="text-sm">Gambar tidak dapat dimuat</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-medium mb-2">Deskripsi</label>
+                <textarea id="menu-description" class="w-full px-4 py-2 border rounded-lg" rows="2">${item?.description || ''}</textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Badge (opsional)</label>
+                <input type="text" id="menu-badge" value="${item?.badge || ''}" placeholder="BEST SELLER, NEW, dll" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              <div id="katering-fields" style="display: none;">
+                <label class="block text-sm font-medium mb-2">Min. Order (untuk Katering)</label>
+                <input type="text" id="menu-min-order" value="${item?.minOrder || ''}" placeholder="Min. order 50 porsi" class="w-full px-4 py-2 border rounded-lg">
+              </div>
+              <div class="md:col-span-2" id="katering-items-field" style="display: none;">
+                <label class="block text-sm font-medium mb-2">Item Katering (pisahkan dengan koma)</label>
+                <textarea id="menu-items" class="w-full px-4 py-2 border rounded-lg" rows="3" placeholder="Nasi Putih, Ayam Goreng, Sayur, Sambal, dll">${item?.items || ''}</textarea>
+              </div>
+              <div class="flex items-center">
+                <input type="checkbox" id="menu-active" ${item?.active !== false ? 'checked' : ''} class="mr-2">
+                <label class="text-sm font-medium">Aktif (tampil di website)</label>
+              </div>
+            </div>
+            <div class="flex justify-end gap-3">
+              <button type="button" onclick="hideMenuForm()" class="px-6 py-2 border rounded-lg hover:bg-gray-50">
+                Batal
+              </button>
+              <button type="submit" class="btn-primary px-6 py-2 rounded-lg text-white font-semibold">
+                <i class="fas fa-save mr-2"></i>${item ? 'Update' : 'Simpan'}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      // Category change handler
+      const categorySelect = document.getElementById('menu-category');
+      const kateringFields = document.getElementById('katering-fields');
+      const kateringItemsField = document.getElementById('katering-items-field');
+      
+      function toggleKateringFields() {
+        if (categorySelect.value === 'Katering') {
+          kateringFields.style.display = 'block';
+          kateringItemsField.style.display = 'block';
+        } else {
+          kateringFields.style.display = 'none';
+          kateringItemsField.style.display = 'none';
+        }
+      }
+      
+      categorySelect.addEventListener('change', toggleKateringFields);
+      toggleKateringFields();
+    };
+
+    window.hideMenuForm = function() {
+      document.getElementById('menu-form-container').innerHTML = '';
+      editingItem = null;
+    };
+
+    window.previewMenuImage = function(url) {
+      const previewContainer = document.getElementById('menu-image-preview');
+      const previewImg = document.getElementById('menu-preview-img');
+      
+      if (url && url.trim() !== '') {
+        previewContainer.classList.remove('hidden');
+        previewImg.src = url;
+        previewImg.style.display = 'block';
+        previewImg.nextElementSibling.style.display = 'none';
+      } else {
+        previewContainer.classList.add('hidden');
+      }
+    };
+
+    window.editMenuItem = function(id) {
+      const item = allRecords.find(r => r.id === id);
+      if (item) {
+        showMenuForm(item);
+        document.getElementById('menu-form-container').scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    window.deleteMenuItem = function(id) {
+      const item = allRecords.find(r => r.id === id);
+      if (!item) return;
+      
+      // Create inline confirmation
+      const container = document.getElementById('menu-form-container');
+      container.innerHTML = `
+        <div class="bg-red-50 border-2 border-red-200 rounded-lg p-6 mb-6">
+          <div class="flex items-start">
+            <i class="fas fa-exclamation-triangle text-red-600 text-3xl mr-4"></i>
+            <div class="flex-1">
+              <h3 class="text-lg font-semibold text-red-900 mb-2">Konfirmasi Hapus</h3>
+              <p class="text-red-800 mb-4">Yakin ingin menghapus menu "<strong>${item.name}</strong>"? Tindakan ini tidak dapat dibatalkan.</p>
+              <div class="flex gap-3">
+                <button onclick="confirmDeleteMenu('${id}')" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                  <i class="fas fa-trash mr-2"></i>Ya, Hapus
+                </button>
+                <button onclick="hideMenuForm()" class="bg-white hover:bg-gray-50 border-2 border-gray-300 px-6 py-2 rounded-lg font-semibold transition">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.confirmDeleteMenu = function(id) {
+      allRecords = allRecords.filter(r => r.id !== id);
+      saveData();
+      showToast('Menu berhasil dihapus', 'success');
+      showAdminSection('menu');
+    };
+
+    // Slider Section
+    function renderSliderSection() {
+      const sliderImages = getSliderImages();
+      
+      return `
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-3xl font-bold">Kelola Slider</h2>
+          <button onclick="showSliderForm()" class="btn-primary px-6 py-3 rounded-lg text-white font-semibold">
+            <i class="fas fa-plus mr-2"></i>Tambah Gambar
+          </button>
+        </div>
+
+        <div id="slider-form-container"></div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          ${sliderImages.length === 0 ? `
+            <div class="md:col-span-3 text-center py-12 bg-white rounded-lg shadow">
+              <i class="fas fa-images text-6xl text-gray-300 mb-4"></i>
+              <p class="text-gray-500">Belum ada gambar slider. Klik "Tambah Gambar" untuk mulai.</p>
+            </div>
+          ` : sliderImages.map((img, idx) => `
+            <div class="bg-white rounded-lg shadow overflow-hidden">
+              <div class="relative h-48">
+                <img src="${img.imageUrl}" alt="Slide ${idx + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display: none;" class="w-full h-full bg-gray-100 flex items-center justify-center">
+                  <i class="fas fa-image text-4xl text-gray-300"></i>
+                </div>
+                <div class="absolute top-2 right-2 bg-white px-3 py-1 rounded-full text-sm font-semibold">
+                  #${img.order}
+                </div>
+              </div>
+              <div class="p-4">
+                <div class="flex justify-between items-center">
+                  <div class="flex gap-2">
+                    ${idx > 0 ? `<button onclick='moveSlider("${img.id}", "up")' class="text-blue-600 hover:text-blue-800"><i class="fas fa-arrow-up"></i></button>` : '<span class="w-4"></span>'}
+                    ${idx < sliderImages.length - 1 ? `<button onclick='moveSlider("${img.id}", "down")' class="text-blue-600 hover:text-blue-800"><i class="fas fa-arrow-down"></i></button>` : ''}
+                  </div>
+                  <button onclick='deleteSlider("${img.id}")' class="text-red-600 hover:text-red-800">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.showSliderForm = function() {
+      const container = document.getElementById('slider-form-container');
+      
+      container.innerHTML = `
+        <div class="bg-white rounded-lg p-6 shadow mb-6">
+          <h3 class="text-xl font-semibold mb-4">Tambah Gambar Slider</h3>
+          <form id="slider-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">URL Gambar *</label>
+              <input type="url" id="slider-image-url" class="w-full px-4 py-2 border rounded-lg" placeholder="https://example.com/image.jpg" required>
+              <p class="text-sm text-gray-600 mt-1">Ukuran rekomendasi: 1920x500px (landscape)</p>
+            </div>
+            <div class="flex justify-end gap-3">
+              <button type="button" onclick="hideSliderForm()" class="px-6 py-2 border rounded-lg hover:bg-gray-50">
+                Batal
+              </button>
+              <button type="submit" class="btn-primary px-6 py-2 rounded-lg text-white font-semibold">
+                <i class="fas fa-save mr-2"></i>Simpan
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    };
+
+    window.hideSliderForm = function() {
+      document.getElementById('slider-form-container').innerHTML = '';
+    };
+
+    window.moveSlider = function(id, direction) {
+      const sliderImages = getSliderImages();
+      const idx = sliderImages.findIndex(s => s.id === id);
+      
+      if (direction === 'up' && idx > 0) {
+        const temp = sliderImages[idx].order;
+        sliderImages[idx].order = sliderImages[idx - 1].order;
+        sliderImages[idx - 1].order = temp;
+      } else if (direction === 'down' && idx < sliderImages.length - 1) {
+        const temp = sliderImages[idx].order;
+        sliderImages[idx].order = sliderImages[idx + 1].order;
+        sliderImages[idx + 1].order = temp;
+      }
+      
+      saveData();
+      showAdminSection('slider');
+      showToast('Urutan slider diubah', 'success');
+    };
+
+    window.deleteSlider = function(id) {
+      const slider = allRecords.find(r => r.id === id);
+      if (!slider) return;
+      
+      const container = document.getElementById('slider-form-container');
+      container.innerHTML = `
+        <div class="bg-red-50 border-2 border-red-200 rounded-lg p-6 mb-6">
+          <div class="flex items-start">
+            <i class="fas fa-exclamation-triangle text-red-600 text-3xl mr-4"></i>
+            <div class="flex-1">
+              <h3 class="text-lg font-semibold text-red-900 mb-2">Konfirmasi Hapus</h3>
+              <p class="text-red-800 mb-4">Yakin ingin menghapus gambar slider ini?</p>
+              <div class="flex gap-3">
+                <button onclick="confirmDeleteSlider('${id}')" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                  <i class="fas fa-trash mr-2"></i>Ya, Hapus
+                </button>
+                <button onclick="hideSliderForm()" class="bg-white hover:bg-gray-50 border-2 border-gray-300 px-6 py-2 rounded-lg font-semibold transition">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.confirmDeleteSlider = function(id) {
+      allRecords = allRecords.filter(r => r.id !== id);
+      saveData();
+      showToast('Gambar slider berhasil dihapus', 'success');
+      showAdminSection('slider');
+    };
+
+    // Admins Section
+    function renderAdminsSection() {
+      const admins = getAdmins();
+      
+      return `
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-3xl font-bold">Kelola Admin</h2>
+          <button onclick="showAdminForm()" class="btn-primary px-6 py-3 rounded-lg text-white font-semibold">
+            <i class="fas fa-user-plus mr-2"></i>Tambah Admin
+          </button>
+        </div>
+
+        <div id="admin-form-container"></div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <table class="w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Username</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Role</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Dibuat</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              ${admins.map(admin => `
+                <tr class="hover:bg-gray-50">
+                  <td class="px-6 py-4 font-medium">${admin.name}</td>
+                  <td class="px-6 py-4">${admin.username}</td>
+                  <td class="px-6 py-4">
+                    <span class="px-2 py-1 text-xs rounded-full ${admin.role === 'superadmin' ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'}">
+                      ${admin.role}
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 text-sm text-gray-500">${new Date(admin.createdAt).toLocaleDateString('id-ID')}</td>
+                  <td class="px-6 py-4">
+                    <button onclick='editAdmin("${admin.id}")' class="text-blue-600 hover:text-blue-800 mr-3">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    ${admin.role !== 'superadmin' || admins.filter(a => a.role === 'superadmin').length > 1 ? `
+                      <button onclick='deleteAdmin("${admin.id}")' class="text-red-600 hover:text-red-800">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    ` : ''}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    window.showAdminForm = function(admin = null) {
+      editingAdmin = admin;
+      const container = document.getElementById('admin-form-container');
+      
+      container.innerHTML = `
+        <div class="bg-white rounded-lg p-6 shadow mb-6">
+          <h3 class="text-xl font-semibold mb-4">${admin ? 'Edit Admin' : 'Tambah Admin Baru'}</h3>
+          <form id="admin-form" class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium mb-2">Nama Lengkap *</label>
+                <input type="text" id="admin-name" value="${admin?.name || ''}" class="w-full px-4 py-2 border rounded-lg" required>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Username *</label>
+                <input type="text" id="admin-username" value="${admin?.username || ''}" class="w-full px-4 py-2 border rounded-lg" ${admin ? 'readonly' : ''} required>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">${admin ? 'Password Baru (kosongkan jika tidak diubah)' : 'Password *'}</label>
+                <input type="password" id="admin-password" class="w-full px-4 py-2 border rounded-lg" ${admin ? '' : 'required'}>
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Role *</label>
+                <select id="admin-role" class="w-full px-4 py-2 border rounded-lg" required>
+                  <option value="admin" ${admin?.role === 'admin' ? 'selected' : ''}>Admin</option>
+                  <option value="superadmin" ${admin?.role === 'superadmin' ? 'selected' : ''}>Super Admin</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex justify-end gap-3">
+              <button type="button" onclick="hideAdminForm()" class="px-6 py-2 border rounded-lg hover:bg-gray-50">
+                Batal
+              </button>
+              <button type="submit" class="btn-primary px-6 py-2 rounded-lg text-white font-semibold">
+                <i class="fas fa-save mr-2"></i>${admin ? 'Update' : 'Simpan'}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    };
+
+    window.hideAdminForm = function() {
+      document.getElementById('admin-form-container').innerHTML = '';
+      editingAdmin = null;
+    };
+
+    window.editAdmin = function(id) {
+      const admin = allRecords.find(r => r.id === id);
+      if (admin) {
+        showAdminForm(admin);
+        document.getElementById('admin-form-container').scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    window.deleteAdmin = function(id) {
+      const admin = allRecords.find(r => r.id === id);
+      if (!admin) return;
+      
+      const container = document.getElementById('admin-form-container');
+      container.innerHTML = `
+        <div class="bg-red-50 border-2 border-red-200 rounded-lg p-6 mb-6">
+          <div class="flex items-start">
+            <i class="fas fa-exclamation-triangle text-red-600 text-3xl mr-4"></i>
+            <div class="flex-1">
+              <h3 class="text-lg font-semibold text-red-900 mb-2">Konfirmasi Hapus</h3>
+              <p class="text-red-800 mb-4">Yakin ingin menghapus admin "<strong>${admin.name}</strong>"?</p>
+              <div class="flex gap-3">
+                <button onclick="confirmDeleteAdmin('${id}')" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition">
+                  <i class="fas fa-trash mr-2"></i>Ya, Hapus
+                </button>
+                <button onclick="hideAdminForm()" class="bg-white hover:bg-gray-50 border-2 border-gray-300 px-6 py-2 rounded-lg font-semibold transition">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.confirmDeleteAdmin = function(id) {
+      allRecords = allRecords.filter(r => r.id !== id);
+      saveData();
+      showToast('Admin berhasil dihapus', 'success');
+      showAdminSection('admins');
+    };
+
+    // Services Section
+    function renderServicesSection() {
+      const settings = getSettings();
+      
+      return `
+        <h2 class="text-3xl font-bold mb-8">Pengaturan Jasa Pembuatan Website</h2>
+        
+        <form id="services-form" class="space-y-6">
+          <div class="bg-white rounded-lg p-6 shadow">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="text-xl font-semibold">Aktifkan Fitur Jasa Website</h3>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="services-enabled" ${settings.servicesEnabled ? 'checked' : ''} class="sr-only peer">
+                <div class="w-14 h-7 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-blue-600"></div>
+              </label>
+            </div>
+
+            <div id="services-content" style="display: ${settings.servicesEnabled ? 'block' : 'none'};">
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium mb-2">Judul Utama</label>
+                  <input type="text" id="service-title" value="${settings.serviceTitle || 'Butuh Website Profesional?'}" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium mb-2">Tagline</label>
+                  <input type="text" id="service-tagline" value="${settings.serviceTagline || 'Kami siap membantu bisnis Anda hadir secara digital'}" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium mb-2">Deskripsi</label>
+                  <textarea id="service-description" class="w-full px-4 py-2 border rounded-lg" rows="3">${settings.serviceDescription || 'Kami menyediakan jasa pembuatan website profesional dengan harga terjangkau. Cocok untuk bisnis, toko online, company profile, dan kebutuhan digital lainnya.'}</textarea>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium mb-2">Fitur (satu per baris)</label>
+                  <textarea id="service-features" class="w-full px-4 py-2 border rounded-lg" rows="8">${settings.serviceFeatures || 'Design Modern & Responsive\nSEO Friendly\nGratis Domain & Hosting 1 Tahun\nIntegrasi WhatsApp & Media Sosial\nPanel Admin Mudah Digunakan\nGratis Maintenance 3 Bulan\nKonsultasi Gratis\nSupport 24/7'}</textarea>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium mb-2">Pesan WhatsApp Default</label>
+                  <textarea id="service-wa-message" class="w-full px-4 py-2 border rounded-lg" rows="2">${settings.serviceWaMessage || 'Halo, saya tertarik dengan jasa pembuatan website. Bisa tolong jelaskan lebih detail?'}</textarea>
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium mb-2">Teks Tombol CTA</label>
+                  <input type="text" id="service-button-text" value="${settings.serviceButtonText || 'Konsultasi Gratis'}" class="w-full px-4 py-2 border rounded-lg">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-primary px-8 py-3 rounded-lg text-white font-semibold">
+              <i class="fas fa-save mr-2"></i>Simpan Pengaturan
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    // Form submissions
+    document.addEventListener('submit', async (e) => {
+      if (e.target.id === 'settings-form') {
+        e.preventDefault();
+        
+        const socialActive = [];
+        if (document.getElementById('social-instagram').checked) socialActive.push('instagram');
+        if (document.getElementById('social-tiktok').checked) socialActive.push('tiktok');
+        if (document.getElementById('social-youtube').checked) socialActive.push('youtube');
+        if (document.getElementById('social-facebook').checked) socialActive.push('facebook');
+        
+        const settingsData = {
+          type: 'settings',
+          name: document.getElementById('settings-name').value,
+          slogan: document.getElementById('settings-slogan').value,
+          address: document.getElementById('settings-address').value,
+          phone: document.getElementById('settings-phone').value,
+          hours: document.getElementById('settings-hours').value,
+          mapLink: document.getElementById('settings-map').value,
+          instagram: document.getElementById('settings-instagram').value,
+          tiktok: document.getElementById('settings-tiktok').value,
+          youtube: document.getElementById('settings-youtube').value,
+          facebook: document.getElementById('settings-facebook').value,
+          socialActive: socialActive.join(','),
+          themePreset: document.getElementById('settings-theme-preset').value,
+          primaryColor: document.getElementById('settings-primary-color').value,
+          secondaryColor: document.getElementById('settings-secondary-color').value,
+          buttonColor: document.getElementById('settings-button-color').value,
+          logoUrl: document.getElementById('settings-logo').value,
+          loginBgUrl: document.getElementById('settings-login-bg').value,
+          brandFont: document.getElementById('settings-brand-font').value,
+          footerText: document.getElementById('settings-footer-text').value,
+          footerAddress: document.getElementById('settings-footer-address').value,
+          paymentGopayActive: document.getElementById('payment-gopay').checked,
+          paymentGopayNumber: document.getElementById('payment-gopay-number').value,
+          paymentDanaActive: document.getElementById('payment-dana').checked,
+          paymentDanaNumber: document.getElementById('payment-dana-number').value,
+          paymentBrimoActive: document.getElementById('payment-brimo').checked,
+          paymentBankName: document.getElementById('payment-bank-name').value,
+          paymentBankAccount: document.getElementById('payment-bank-account').value,
+          paymentBankHolder: document.getElementById('payment-bank-holder').value,
+          paymentCodActive: document.getElementById('payment-cod').checked,
+          paymentCodNotes: document.getElementById('payment-cod-notes').value
+        };
+        
+        const existingSettings = allRecords.find(r => r.type === 'settings');
+        if (existingSettings) {
+          Object.assign(existingSettings, settingsData);
+        } else {
+          allRecords.push(settingsData);
+        }
+        
+        saveData();
+        applyTheme();
+        showToast('Pengaturan berhasil disimpan', 'success');
+      }
+      
+      if (e.target.id === 'menu-form') {
+        e.preventDefault();
+        
+        const menuData = {
+          type: 'menu',
+          name: document.getElementById('menu-name').value,
+          category: document.getElementById('menu-category').value,
+          price: parseInt(document.getElementById('menu-price').value),
+          imageUrl: document.getElementById('menu-image').value,
+          description: document.getElementById('menu-description').value,
+          badge: document.getElementById('menu-badge').value,
+          active: document.getElementById('menu-active').checked
+        };
+        
+        if (menuData.category === 'Katering') {
+          menuData.minOrder = document.getElementById('menu-min-order').value;
+          menuData.items = document.getElementById('menu-items').value;
+        }
+        
+        if (editingItem) {
+          Object.assign(editingItem, menuData);
+          showToast('Menu berhasil diupdate', 'success');
+        } else {
+          menuData.id = generateId();
+          menuData.createdAt = new Date().toISOString();
+          allRecords.push(menuData);
+          showToast('Menu berhasil ditambahkan', 'success');
+        }
+        
+        saveData();
+        editingItem = null;
+        showAdminSection('menu');
+      }
+      
+      if (e.target.id === 'slider-form') {
+        e.preventDefault();
+        
+        const sliderImages = getSliderImages();
+        const maxOrder = sliderImages.length > 0 
+  ? Math.max(...sliderImages.map(s => s.order)) 
+  : 0;
+        
+        const sliderData = {
+          id: generateId(),
+          type: 'slider',
+          imageUrl: document.getElementById('slider-image-url').value,
+          order: maxOrder + 1,
+          createdAt: new Date().toISOString()
+        };
+        
+        allRecords.push(sliderData);
+        saveData();
+        showToast('Gambar slider berhasil ditambahkan', 'success');
+        showAdminSection('slider');
+      }
+      
+      if (e.target.id === 'admin-form') {
+        e.preventDefault();
+        
+        const name = document.getElementById('admin-name').value;
+        const username = document.getElementById('admin-username').value;
+        const password = document.getElementById('admin-password').value;
+        const role = document.getElementById('admin-role').value;
+        
+        if (editingAdmin) {
+          editingAdmin.name = name;
+          editingAdmin.role = role;
+          
+          if (password) {
+            editingAdmin.password = await hashPassword(password);
+          }
+          
+          showToast('Admin berhasil diupdate', 'success');
+        } else {
+          const hashedPassword = await hashPassword(password);
+          
+          const adminData = {
+            id: generateId(),
+            type: 'admin',
+            name,
+            username,
+            password: hashedPassword,
+            role,
+            createdAt: new Date().toISOString()
+          };
+          
+          allRecords.push(adminData);
+          showToast('Admin berhasil ditambahkan', 'success');
+        }
+        
+        saveData();
+        editingAdmin = null;
+        showAdminSection('admins');
+      }
+      
+      if (e.target.id === 'services-form') {
+        e.preventDefault();
+        
+        const servicesEnabled = document.getElementById('services-enabled').checked;
+        const servicesData = {
+          servicesEnabled,
+          serviceTitle: document.getElementById('service-title').value,
+          serviceTagline: document.getElementById('service-tagline').value,
+          serviceDescription: document.getElementById('service-description').value,
+          serviceFeatures: document.getElementById('service-features').value,
+          serviceWaMessage: document.getElementById('service-wa-message').value,
+          serviceButtonText: document.getElementById('service-button-text').value
+        };
+        
+        const existingSettings = allRecords.find(r => r.type === 'settings');
+        if (existingSettings) {
+          Object.assign(existingSettings, servicesData);
+        } else {
+         allRecords.push({ type: 'settings', ...servicesData });
+        }
+        
+        saveData();
+        showToast('Pengaturan jasa website berhasil disimpan', 'success');
+      }
+    });
+
+    // Services toggle
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'services-enabled') {
+        const content = document.getElementById('services-content');
+        content.style.display = e.target.checked ? 'block' : 'none';
+      }
+    });
+
+    window.goToLogin = function () {
+  currentView = 'login';
+  render();
+};
+
+  </script>
+</script>
+
+ </html>
